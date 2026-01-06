@@ -1,0 +1,18 @@
+services:
+  velocity:
+    restart: always
+    build: 
+      dockerfile: ./velocity.Dockerfile
+    volumes: 
+     - ./velocity/:/minecraft/velocity
+    depends_on:
+     - lobby
+    ports:
+      - 25565:25565
+
+  lobby:
+    restart: always
+    build: 
+      dockerfile: ./server.Dockerfile
+    volumes: 
+     - ./lobby/:/minecraft/server
